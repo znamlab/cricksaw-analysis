@@ -8,6 +8,8 @@ dynamic = ["version"]
 
 dependencies = [
         "numpy",
+        "pandas",
+        "tables",
         "pyyaml",
         "pynrrd",
         "matplotlib",

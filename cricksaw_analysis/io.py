@@ -4,7 +4,7 @@ import pandas as pd
 import tifffile
 
 
-def load_cellfinder_results(cellfinder_folder):
+def load_cellfinder_results(cellfinder_folder, load_stacks=True, load_atlas=True):
     """Loads the registration results
 
     Will load the downsampled data, downsampled cell position and downsampled atlas
@@ -31,12 +31,15 @@ def load_cellfinder_results(cellfinder_folder):
         raise IOError("Points folder not found")
 
     downsampled_stacks = {}
-    for fname in reg_folder.glob("downsampled*.tiff"):
-        if "standard" in fname.stem:
-            continue
-        downsampled_stacks[fname.stem] = tifffile.imread(fname)
-
-    atlas = tifffile.imread(reg_folder / "registered_atlas.tiff")
+    if load_stacks:
+        for fname in reg_folder.glob("downsampled*.tiff"):
+            if "standard" in fname.stem:
+                continue
+            downsampled_stacks[fname.stem] = tifffile.imread(fname)
+    if load_atlas:
+        atlas = tifffile.imread(reg_folder / "registered_atlas.tiff")
+    else:
+        atlas = None
 
     pts = pd.read_hdf(pts_folder / "downsampled.points")
 
