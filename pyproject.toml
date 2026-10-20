@@ -43,18 +43,6 @@ classifiers = [
 "Source Code" = "https://github.com/znamlab/cricksaw-analysis"
 "User Support" = "https://github.com/znamlab/cricksaw-analysis/issues"
 
-[project.optional-dependencies]
-dev = [
-  "pytest",
-  "pytest-cov",
-  "coverage",
-  "tox",
-  "mypy",
-  "pre-commit",
-  "ruff",
-  "setuptools_scm",
-]
-
 [build-system]
 requires = [
     "setuptools>=45",
@@ -70,6 +58,15 @@ include-package-data = true
 include = ["cricksaw_analysis*"]
 exclude = ["tests*"]
 
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "coverage",
+  "pre-commit",
+  "ruff",
+]
+
 [tool.pytest.ini_options]
 addopts = "--cov=cricksaw_analysis"
 filterwarnings = [
@@ -77,15 +74,6 @@ filterwarnings = [
 ]
 
 [tool.setuptools_scm]
-
-[tool.check-manifest]
-ignore = [
-  ".yaml",
-  "tox.ini",
-  "tests/",
-  "tests/test_unit/",
-  "tests/test_integration/",
-]
 
 [tool.ruff]
 line-length = 88
@@ -105,26 +93,6 @@ fix = true
 
 [tool.ruff.format]
 docstring-code-format = true # Also format code in docstrings (e.g. examples)
-
-[tool.tox]
-legacy_tox_ini = """
-[tox]
-envlist = py{311,312,313}
-isolated_build = True
-
-[gh-actions]
-python =
-    3.11: py311
-    3.12: py312
-    3.13: py313
-
-[testenv]
-extras =
-    dev
-commands =
-    pytest -v --color=yes --cov=cricksaw_analysis --cov-report=xml
-"""
-
 
 [tool.codespell]
 skip = '.git'
