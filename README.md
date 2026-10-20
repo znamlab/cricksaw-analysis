@@ -31,7 +31,39 @@ Easy:
 
 `pip install 'path/to/cricksaw/analysis'`
 
-# Elastix on camp
+# Registration
+
+## Brainreg on camp
+
+Whole-brain registration to the Allen Mouse Brain Atlas can be submitted via SLURM using `scripts/brainreg.sh`.
+
+The script handles:
+- **Subfolders**: Auto-detects `downsampled_stacks` location if placed in a nested subfolder (e.g. `Sridharh_BRAC_12160_1f/`), or accepts an explicit `SUBFOLDER`.
+- **Channel detection**: Automatically matches `ch02` and `ch03` stacks. If only one channel is present, it runs single-channel registration (omits `-a`).
+- **Resolution**: Detects whether stacks are in `010_micron` or `025_micron` and configures the matching Allen atlas (`allen_mouse_10um` / `allen_mouse_25um`) and voxel dimensions.
+
+### Usage
+
+Both `PROJECT` and `MOUSE` must be specified:
+
+```bash
+# Standard run:
+PROJECT=alexanm1_3dvision MOUSE=BRAC11225.4f sbatch scripts/brainreg.sh
+
+# Run with custom parameters:
+PROJECT=alexanm1_3dvision MOUSE=BRAC12160.1f RESOLUTION=25 sbatch scripts/brainreg.sh
+PROJECT=alexanm1_3dvision MOUSE=BRAC12160.1f SUBFOLDER=Sridharh_BRAC_12160_1f sbatch scripts/brainreg.sh
+```
+
+### Parameters / Environment Variables
+| Variable | Description | Required / Default |
+|---|---|---|
+| `PROJECT` | Name of project folder under `/nemo/lab/.../projects` | **Required** |
+| `MOUSE` | Mouse directory name | **Required** |
+| `SUBFOLDER` | Optional subfolder containing `downsampled_stacks` | Auto-detected |
+| `RESOLUTION` | Voxel resolution in microns (`10` or `25`) | Auto-detected (`10` -> `25`) |
+
+## Elastix on camp
 
 Running elastix on camp requires a singularity container and elastix binaries
 that are both in `/camp/home/blota/home/shared/resources/elastix`. See
