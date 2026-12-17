@@ -25,11 +25,35 @@ When reinstalling I ran into ``GLIBCXX_3.4.30' not found ` errors. This can be f
 ```bash
 conda install -c conda-forge gcc
 ```
-## Cricksa analysis
+## Cricksaw analysis
 
-Easy:
+The project is managed with [`uv`](https://docs.astral.sh/uv/). After cloning:
 
-`pip install 'path/to/cricksaw/analysis'`
+```bash
+cd cricksaw-analysis
+uv sync --frozen
+uv run python -c "import cricksaw_analysis"
+```
+
+Optional dependencies are grouped in extras:
+
+- `cellfinder`: cell detection (installs `torch`), `uv sync --extra cellfinder`
+- `elastix`: legacy elastix registration (`cricksaw_analysis.elastix_registration`),
+  `uv sync --extra elastix`. Functions reading the ARA label tree also need
+  [`lasagna`](https://github.com/SainsburyWellcomeCentre/lasagna), which must be
+  installed manually (the `lasagna` project on PyPI is an unrelated package).
+
+To install in an existing environment instead: `pip install 'path/to/cricksaw-analysis'`
+
+## Development
+
+```bash
+uv sync
+uv run ruff format
+uv run ruff check --fix
+uv run ty check
+uv run pytest
+```
 
 # Registration
 

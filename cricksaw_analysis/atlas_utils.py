@@ -1,4 +1,5 @@
 import warnings
+from io import BytesIO
 from pathlib import Path
 
 import brainglobe_atlasapi as bga
@@ -7,7 +8,6 @@ import numpy as np
 import pandas as pd
 import requests
 import tqdm
-from six import BytesIO
 
 
 def plot_borders_and_areas(
@@ -112,6 +112,8 @@ def plot_borders_and_areas(
             )
 
     if label_all_areas:
+        if label_atlas is None:
+            raise ValueError("`label_atlas` is required when `label_all_areas` is True")
         atlas_vals = np.sort(np.unique(label_img))
         if atlas_vals[0] == 0:
             atlas_vals = atlas_vals[1:]  # remove 0
@@ -149,7 +151,7 @@ def create_ctx_table(atlas=None):
     if atlas is None:
         atlas = bga.bg_atlas.BrainGlobeAtlas("allen_mouse_25um")
     if isinstance(atlas, str):
-        atlas = bga.bg_atlas.BrainGlobeAtlas(atlas)
+        atlas = bga.bg_atlas.BrainGlobeAtlas(atlas)  # ty: ignore[invalid-argument-type]
 
     atlas.structures["Isocortex"]["id"]
     ctx_leaves = atlas.structures.tree.leaves(atlas.structures["Isocortex"]["id"])
@@ -611,7 +613,7 @@ def get_ara_retinotopic_map(keep_cropped_data=False):
 
 
 def move_out_of_area(
-    pts: np.array,
+    pts: np.ndarray,
     atlas,
     areas_to_empty="fiber tracts",
     valid_areas="grey",

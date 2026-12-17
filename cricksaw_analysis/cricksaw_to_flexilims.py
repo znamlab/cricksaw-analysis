@@ -150,9 +150,11 @@ def parse_cellfinder_log(cellfinder_log):
     assert "Finished" in lines[-1], "Cellfinder did not finish"
     lines.pop(0)  # remove title line
     assert not lines.pop(0), "Empty line expected"
-    date = re.match(
+    date_match = re.match(
         r"Analysis carried out: (\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})", lines.pop(0)
-    ).group(1)
+    )
+    assert date_match is not None, "Could not find analysis date"
+    date = date_match.group(1)
     day, time = date.split("_")
     out["created"] = f"{day} {time.replace('-', ':')}"
     txt, out_dir = lines.pop(0).split(": ")

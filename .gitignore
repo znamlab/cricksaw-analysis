@@ -7,3 +7,8 @@ __pycache__
 *.err
 pkgs*
 desktop.ini
+.venv
+.coverage
+coverage-report.md
+.ruff_cache
+.pytest_cache

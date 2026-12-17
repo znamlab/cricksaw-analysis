@@ -1,8 +1,14 @@
+# Ruff, ty and pytest run through `uv run --frozen`, so they use the versions
+# pinned in uv.lock: the same tools and versions as the CI workflow.
+# Install with: uv run pre-commit install
+default_install_hook_types: [pre-commit, pre-push]
 exclude: 'conf.py'
 
 # Configuring https://pre-commit.ci/
 ci:
     autoupdate_schedule: monthly
+    # local hooks need uv and the project environment
+    skip: [ruff-check, ruff-format, ty, pytest]
 
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -22,12 +28,33 @@ repos:
       hooks:
           - id: nbstripout
             args: [--extra-keys=metadata.language_info.version metadata.kernelspec]
-    - repo: https://github.com/astral-sh/ruff-pre-commit
-      rev: v0.9.9
+    - repo: local
       hooks:
-        - id: ruff
-          args: [ --fix ]
-        - id: ruff-format
+          - id: ruff-check
+            name: ruff check
+            entry: uv run --frozen ruff check --fix
+            language: system
+            types_or: [python, pyi, jupyter]
+            require_serial: true
+          - id: ruff-format
+            name: ruff format
+            entry: uv run --frozen ruff format
+            language: system
+            types_or: [python, pyi, jupyter]
+            require_serial: true
+          - id: ty
+            name: ty check
+            entry: uv run --frozen ty check
+            language: system
+            types_or: [python, pyi, jupyter]
+            pass_filenames: false
+          - id: pytest
+            name: pytest
+            entry: uv run --frozen pytest
+            language: system
+            pass_filenames: false
+            always_run: true
+            stages: [pre-push]
     - repo: https://github.com/codespell-project/codespell
       # Configuration for codespell is in pyproject.toml
       rev: v2.4.1

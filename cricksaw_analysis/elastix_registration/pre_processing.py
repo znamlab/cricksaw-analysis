@@ -185,9 +185,7 @@ def upsample_brainsaw(
     )
     print("Big data is about %i Mo of ram." % ram_size)
     if (ram_size > 2000) and check_for_ram:
-        keep_on = input(
-            "That looks like a lot of RAM. Should I do it? [Y]/n " % ram_size
-        )
+        keep_on = input("That looks like a lot of RAM. Should I do it? [Y]/n ")
         while keep_on.lower() not in ("", "y", "n"):
             keep_on = input("I did not get that. Should I keep on? Y for yes, n for no")
         if keep_on.lower() == "n":
@@ -256,9 +254,7 @@ def downsample_brainsaw(
     )
     print("Small data is about %i Mo of ram." % ram_size)
     if (ram_size > 2000) and check_for_ram:
-        keep_on = input(
-            "That looks like a lot of RAM. Should I do it? [Y]/n " % ram_size
-        )
+        keep_on = input("That looks like a lot of RAM. Should I do it? [Y]/n ")
         while keep_on.lower() not in ("", "y", "n"):
             keep_on = input("I did not get that. Should I keep on? Y for yes, n for no")
         if keep_on.lower() == "n":

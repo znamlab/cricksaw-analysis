@@ -7,9 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import SimpleITK as sitk
-from lasagna.io_libs import ara_json
-from lasagna.tree import tree_parser
-from scipy.ndimage.morphology import binary_dilation
+from scipy.ndimage import binary_dilation
 from scipy.optimize import least_squares
 
 # from OpenEphys import utils
@@ -151,7 +149,19 @@ def load_labels(path_to_json, return_df=False, return_tree=True):
 
     Returns the labels as a tree structure that can be indexed by ID or/and a pandas
     dataframe
+
+    Requires `lasagna` (https://github.com/SainsburyWellcomeCentre/lasagna), which
+    is not on PyPI and must be installed manually.
     """
+    try:
+        from lasagna.io_libs import ara_json
+        from lasagna.tree import tree_parser
+    except ImportError as err:
+        raise ImportError(
+            "`load_labels` requires `lasagna`. Install it from "
+            "https://github.com/SainsburyWellcomeCentre/lasagna (the `lasagna` "
+            "project on PyPI is an unrelated package)."
+        ) from err
     flattened_ara_tree, header = ara_json.import_data(path_to_json)
     table = flattened_ara_tree.strip().split("\n")
     out = []
