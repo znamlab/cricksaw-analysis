@@ -2,7 +2,7 @@ from pathlib import Path
 
 import flexiznam as fzm
 import numpy as np
-from brainglobe_napari_io.cellfinder import reader_xml
+from brainglobe_napari_io.cellfinder import reader_points
 from napari import Viewer
 from skimage import measure, morphology
 from tifffile import tifffile
@@ -139,7 +139,7 @@ def find_cell_in_injection_site(
         / "cell_classification.xml"
     )
 
-    cell_classification = reader_xml.xml_reader(str(cell_xml))
+    cell_classification = reader_points.points_reader(str(cell_xml))
     cell_classification = {c[1]["name"]: c for c in cell_classification}
     cells = cell_classification[cell_type]
     cell_in_inj = cell_in_volume(
