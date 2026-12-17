@@ -170,17 +170,21 @@ def find_cell_in_injection_site(
             scale=np.ones(3) * pixel_size_um,
         )
 
-        viewer.add_labels(
+        viewer.add_labels(  # ty: ignore[missing-attribute]
             inj_site,
             name="Inj site %s cleaned" % mouse,
             scale=np.ones(3) * pixel_size_um,
         )
         cells[1].update(cell_kwargs)
-        viewer.add_points(data=cell_out_inj, **cells[1])
+        viewer.add_points(  # ty: ignore[missing-attribute]
+            data=cell_out_inj, **cells[1]
+        )
 
         kwargs = dict(cells[1])
         kwargs["face_color"] = np.array([253, 192, 134, 125]) / 255
         kwargs["name"] = "Cells in injection site"
-        viewer.add_points(data=cell_in_inj, **kwargs)
+        viewer.add_points(  # ty: ignore[missing-attribute]
+            data=cell_in_inj, **kwargs
+        )
         return cell_in_inj, inj_site, cell_out_inj, viewer
     return cell_in_inj, inj_site, cell_out_inj
