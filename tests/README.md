@@ -1,3 +1,3 @@
 # Tests
 
-Put your tests here (pytest or unittest).
+Run with `uv run pytest`.
